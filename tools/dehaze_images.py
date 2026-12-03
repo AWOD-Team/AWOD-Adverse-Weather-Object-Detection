@@ -42,11 +42,14 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True, help="New or empty output directory")
     parser.add_argument("--method", choices=("retinex_bdcp", "retinex_dcp_daylight", "dcp"),
                         default="retinex_bdcp")
-    parser.add_argument("--omega", type=float, default=0.95)
-    parser.add_argument("--t0", type=float, help="Minimum transmission (standard 0.1, daylight 0.45)")
+    parser.add_argument("--omega", type=float, help="Dehaze strength (retinex_bdcp 0.65, dcp 0.95)")
+    parser.add_argument("--t0", type=float, help="Minimum transmission (retinex_bdcp 0.35, dcp 0.1)")
     parser.add_argument("--local-weight", type=float,
-                        help="Retinex illumination fraction (standard 0.5, daylight 0.15)")
+                        help="Retinex illumination fraction (default 0.0)")
     parser.add_argument("--bright-gamma", type=float, default=2.0, help="Brightness fusion exponent")
+    parser.add_argument("--gamma", type=float, help="Fixed post-dehaze gamma (default: auto)")
+    parser.add_argument("--contrast", type=float, default=0.12, help="Cosine contrast blend [0, 1]")
+    parser.add_argument("--sharpen", type=float, default=0.35, help="Unsharp mask strength >= 0")
     parser.add_argument("--save-maps", action="store_true", help="Save Retinex-BDCP float32 maps as NPZ")
     args = parser.parse_args(argv)
     source, destination = args.input.resolve(), args.output.resolve()
@@ -67,10 +70,12 @@ def main(argv=None):
         mode = "daylight" if args.method == "retinex_dcp_daylight" else "standard"
         model = RetinexBDCP(omega=args.omega, t0=args.t0,
                             local_weight=args.local_weight, bright_gamma=args.bright_gamma,
+                            gamma=args.gamma, contrast=args.contrast, sharpen=args.sharpen,
                             mode=mode)
         parameters = model.parameters()
     else:
-        model = DarkChannelPrior(omega=args.omega, t0=0.1 if args.t0 is None else args.t0)
+        model = DarkChannelPrior(omega=0.95 if args.omega is None else args.omega,
+                                 t0=0.1 if args.t0 is None else args.t0)
         parameters = {"algorithm": "dcp", **vars(model)}
     report = {"status": "running", "input": str(source), "output": str(destination),
               "parameters": parameters, "numpy": np.__version__, "opencv": cv2.__version__,
