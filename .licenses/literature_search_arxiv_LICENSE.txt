@@ -1,0 +1,2 @@
+Notification: Please review the arXiv API Terms of Use at https://info.arxiv.org/help/api/index.html and always check the license of retrieved papers for any restrictions.
+Timestamp: 2026-12-06T11:46:40+08:00

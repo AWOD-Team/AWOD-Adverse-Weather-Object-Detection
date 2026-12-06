@@ -46,7 +46,7 @@ Thumbs.db
 *.ckpt
 
 # Weights and Logs
-runs/
+
 logs/
 wandb/
 results/

@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "input": "E:\\AWOD-Adverse-Weather-Object-Detection\\awod_data\\awod-dataset1\\RTTS\\JPEGImages\\AM_Google_228.png",
+  "output": "E:\\AWOD-Adverse-Weather-Object-Detection\\runs\\retinex_bdcp_day_diagnostic\\daylight",
+  "parameters": {
+    "algorithm": "retinex_dcp_daylight_v1",
+    "omega": 0.95,
+    "win_size": 15,
+    "t0": 0.45,
+    "scales": [
+      15.0,
+      80.0,
+      200.0
+    ],
+    "local_weight": 0.15,
+    "light_max_side": 256,
+    "light_l2": 0.2,
+    "light_l1": 0.02,
+    "light_iterations": 80,
+    "light_tolerance": 0.0001,
+    "bright_gamma": 2.0,
+    "guided_radius": 20,
+    "guided_eps": 0.001
+  },
+  "numpy": "2.2.6",
+  "opencv": "5.0.0",
+  "image_encoding": "preserve extension; JPEG quality 95; no EXIF rotation",
+  "image_count": 1,
+  "processed": 1,
+  "records": [
+    {
+      "image": "AM_Google_228.png",
+      "shape": [
+        431,
+        717,
+        3
+      ],
+      "seconds": 2.811730300018098,
+      "solver": {
+        "iterations": 42,
+        "converged": true,
+        "primal_rms": 9.962922927825618e-05,
+        "dual_rms": 1.3391113819321104e-05,
+        "working_size": [
+          256,
+          154
+        ]
+      }
+    }
+  ],
+  "total_seconds": 3.3172773999976926
+}

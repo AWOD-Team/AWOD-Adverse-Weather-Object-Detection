@@ -1,0 +1,109 @@
+{
+  "status": "complete",
+  "input": "E:\\AWOD-Adverse-Weather-Object-Detection\\runs\\retinex_bdcp_review_v1\\inputs",
+  "output": "E:\\AWOD-Adverse-Weather-Object-Detection\\runs\\retinex_bdcp_review_v1\\batch_new",
+  "parameters": {
+    "algorithm": "retinex_bdcp_v1",
+    "omega": 0.95,
+    "win_size": 15,
+    "t0": 0.1,
+    "scales": [
+      15.0,
+      80.0,
+      200.0
+    ],
+    "local_weight": 0.5,
+    "light_max_side": 256,
+    "light_l2": 0.2,
+    "light_l1": 0.02,
+    "light_iterations": 80,
+    "light_tolerance": 0.0001,
+    "bright_gamma": 2.0,
+    "guided_radius": 20,
+    "guided_eps": 0.001
+  },
+  "numpy": "2.2.6",
+  "opencv": "5.0.0",
+  "image_encoding": "preserve extension; JPEG quality 95; no EXIF rotation",
+  "image_count": 4,
+  "processed": 4,
+  "records": [
+    {
+      "image": "AM_Google_228.png",
+      "shape": [
+        150,
+        250,
+        3
+      ],
+      "seconds": 1.3810395000036806,
+      "solver": {
+        "iterations": 60,
+        "converged": true,
+        "primal_rms": 9.977594044585152e-05,
+        "dual_rms": 1.0581252177991016e-05,
+        "working_size": [
+          250,
+          150
+        ]
+      }
+    },
+    {
+      "image": "BD_Baidu_031.png",
+      "shape": [
+        146,
+        256,
+        3
+      ],
+      "seconds": 1.1199844000075245,
+      "solver": {
+        "iterations": 74,
+        "converged": true,
+        "primal_rms": 9.748243863627572e-05,
+        "dual_rms": 8.265282876234067e-06,
+        "working_size": [
+          256,
+          146
+        ]
+      }
+    },
+    {
+      "image": "BD_Baidu_038.png",
+      "shape": [
+        150,
+        122,
+        3
+      ],
+      "seconds": 0.46521099998790305,
+      "solver": {
+        "iterations": 50,
+        "converged": true,
+        "primal_rms": 9.96985840412557e-05,
+        "dual_rms": 1.305260384798859e-05,
+        "working_size": [
+          122,
+          150
+        ]
+      }
+    },
+    {
+      "image": "BD_Baidu_143.png",
+      "shape": [
+        150,
+        256,
+        3
+      ],
+      "seconds": 1.342959500005236,
+      "solver": {
+        "iterations": 53,
+        "converged": true,
+        "primal_rms": 9.895331231912395e-05,
+        "dual_rms": 1.0234829773987453e-05,
+        "working_size": [
+          256,
+          150
+        ]
+      }
+    }
+  ],
+  "total_seconds": 4.524968199999421
+}

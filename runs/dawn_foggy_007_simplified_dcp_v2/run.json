@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "input": "E:\\AWOD-Adverse-Weather-Object-Detection\\awod_data\\processed\\fog_2cls_clean_v1\\images\\dawn__foggy-007.jpg",
+  "output": "E:\\AWOD-Adverse-Weather-Object-Detection\\runs\\dawn_foggy_007_simplified_dcp_v2",
+  "parameters": {
+    "algorithm": "balanced_dcp_v3",
+    "omega": 0.95,
+    "win_size": 15,
+    "t0": 0.3,
+    "scales": [
+      15.0,
+      80.0,
+      200.0
+    ],
+    "local_weight": 0.0,
+    "light_max_side": 256,
+    "light_l2": 0.1,
+    "light_l1": 0.01,
+    "light_iterations": 40,
+    "light_tolerance": 0.0001,
+    "bright_gamma": 2.0,
+    "guided_radius": 40,
+    "guided_eps": 0.01
+  },
+  "numpy": "2.2.6",
+  "opencv": "5.0.0",
+  "image_encoding": "preserve extension; JPEG quality 95; no EXIF rotation",
+  "image_count": 1,
+  "processed": 1,
+  "records": [
+    {
+      "image": "dawn__foggy-007.jpg",
+      "shape": [
+        844,
+        1280,
+        3
+      ],
+      "seconds": 0.21395190001931041,
+      "solver": {
+        "iterations": 0,
+        "converged": true,
+        "working_size": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "total_seconds": 0.6002055000280961
+}
