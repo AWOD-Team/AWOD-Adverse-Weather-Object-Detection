@@ -18,8 +18,11 @@ class AWODPipeline:
                  conf_threshold: float = 0.25, iou_threshold: float = 0.45,
                  enable_dehaze: bool = True):
         self.detector = YOLODetector(yolo_model_path, conf_threshold, iou_threshold)
-        self.dehazer = dehazer or HybridDehazer()
-        self.enable_dehaze = enable_dehaze
+        internal = hasattr(self.detector.model.model, "gdip")
+        if internal and enable_dehaze and dehazer is not None:
+            raise ValueError("This detector already includes GDIP. Disable external enhancement.")
+        self.enable_dehaze = enable_dehaze and not internal
+        self.dehazer = dehazer or (None if internal else HybridDehazer())
 
     def process(self, img: np.ndarray) -> dict:
         timing = {}
