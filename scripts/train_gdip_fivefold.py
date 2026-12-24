@@ -42,7 +42,8 @@ def parse_args(argv=None):
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--optimizer", choices=["auto", "AdamW", "SGD", "MuSGD"], default="auto")
-    p.add_argument("--lr0", type=float, default=0.001)
+    p.add_argument("--lr0", type=float, default=0.001,
+                   help="Base LR; ignored when --optimizer auto (Ultralytics resolves it)")
     p.add_argument("--mosaic", type=float, default=1.0)
     p.add_argument("--close-mosaic", type=int, default=10)
     p.add_argument("--no-amp", action="store_true")

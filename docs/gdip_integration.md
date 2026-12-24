@@ -52,7 +52,7 @@
    确保当前环境的 PyTorch / Ultralytics 版本（如训练机 `8.4.216` 或本机 `8.4.138`）全部 `OK` 后再开训。
 4. **数据与环境纪律**：
    - `--data-root` **必须指向原始雾图/夜图五折目录**（脚本会自动拦截含 `dehazed`、`msrcr`、`balanced_dcp` 的离线增强路径）。
-   - **同环境对照原则**：历史实验已证明更换机器/Ultralytics 版本（`8.4.175` → `8.4.216`）会引入约 `0.55 pp` 漂移。**GDIP 联调结果必须与同一台训练机、同一软件环境跑出的 `--no-gdip` 原图基线进行逐折配对比较**。
+   - **同环境对照原则**：历史原图基线（`8.4.175`、`cache=True`、`workers=8`）与本次基线（`8.4.216`、`cache=False`、`workers=4`）的 mAP50 相差约 `0.55 pp`，但两次同时改变了环境/版本和 dataloader 设置，不能把差异单独归因于版本。**GDIP 联调结果必须与同一台训练机、同一软件环境跑出的 `--no-gdip` 原图基线进行逐折配对比较**。
    - **显存参考**：`imgsz=640, batch=16, amp=True` 下，纯 YOLO11n 约占 `3.5–4.2 GB`；GDIP + YOLO11n（因前端 7 分支 FP32 反向激活）约占 `6.2–7.0 GB`。RTX 4090/3090 等大显存卡可轻松 `batch=16`；RTX 4060（8 GB）请关闭其他占显存程序，若 OOM 可降 `--batch 8`（仅建议用于单折探路，正式对比请与对照组保持相同 `batch`）。
 
 ---
@@ -151,9 +151,9 @@ python scripts/train_gdip_fivefold.py \
 
 | 项目 | 默认值与约定 |
 | --- | --- |
-| **检测协议（与原图基线完全对齐）** | `optimizer=auto`、`mosaic=1.0`、`close_mosaic=10`、`lr0=0.001`、`imgsz=640`、`batch=16`、`epochs=100`、`patience=30`、`seed=0`、`amp=True` |
+| **检测协议（与原图基线完全对齐）** | `optimizer=auto`、`mosaic=1.0`、`close_mosaic=10`、`lr0=0.001`、`imgsz=640`、`batch=16`、`epochs=100`、`patience=30`、`seed=0`、`amp=True`。注意 `auto` 会忽略传入的 `lr0`：2 类时原生按 `0.002*5/(4+2)` 解析为 `AdamW(lr0=0.001667)`，基线 `optimizer.json` 记录的 `initial_lr` 也是 `0.001667` |
 | **GDIP 差分学习率** | YOLO 主干完全沿用 `auto` 选出的原生优化器与学习率；GDIP 拆出独立参数组，基准学习率 `gdip_lr=1e-4`（权重沿用原组衰减，偏置无衰减，从零热身并随调度衰减；`MuSGD` 下 GDIP 自动关闭 Muon） |
-| **GDIP 默认结构** | `encoder_preset=light`（~260K 参数）、`encoder_input_size=256`、`dark_channel_win=1`、`t0=0.01`、`identity_init=True`、`neutral_airlight=False` |
+| **GDIP 默认结构** | `encoder_preset=light`（编码器约 278K 参数，含门控/各滤波头共约 284K）、`encoder_input_size=256`、`dark_channel_win=1`、`t0=0.01`、`identity_init=True`、`neutral_airlight=False` |
 | **数据集校验口径** | 选择单折也会校验全部 5 折：`0=vehicle`、`1=person`、标签存在性、折内 `train/val/test` 互斥、每张图恰好进入一次 `test` |
 | **早停与评测纪律** | 训练期间仅用 `val` 选 `best.pt`；每折训练完成后仅用 `best.pt` 评测一次 `test`，严禁按 `test` 调参 |
 

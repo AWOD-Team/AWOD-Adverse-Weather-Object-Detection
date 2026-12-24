@@ -27,6 +27,7 @@ venv/
 env/
 .env
 .venv
+.venv-gdip/
 
 # Jupyter Notebook
 .ipynb_checkpoints
