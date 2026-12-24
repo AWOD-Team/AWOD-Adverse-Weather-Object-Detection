@@ -1,0 +1,30 @@
+{
+  "model": "D:\\dachuang\\AWOD-Adverse-Weather-Object-Detection\\yolo11n.pt",
+  "weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "data_root": "D:\\dachuang\\AWOD-Adverse-Weather-Object-Detection\\awod_data\\processed\\fog_2cls_clean_v1\\folds5_grouped_v1",
+  "splits_sha256": "daed91e57ef571257da3362e51c9f163a35ef4957e041b9ac969438556ba7afd",
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.14.1",
+    "ultralytics": "8.4.216",
+    "cuda": "13.4"
+  },
+  "gdip": null,
+  "gdip_lr": null,
+  "warmup_gdip_epochs": 0,
+  "train": {
+    "epochs": 100,
+    "imgsz": 640,
+    "batch": 16,
+    "patience": 30,
+    "seed": 0,
+    "optimizer": "auto",
+    "lr0": 0.001,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "amp": true,
+    "val": true,
+    "plots": false,
+    "save": true
+  }
+}

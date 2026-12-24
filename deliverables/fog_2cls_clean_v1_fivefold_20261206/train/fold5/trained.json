@@ -1,0 +1,6 @@
+{
+  "train\\fold5\\results.csv": "603435164ca618303d58d62b6f53c5ed3022a0c6ed3af242888a73c95518bf23",
+  "train\\fold5\\optimizer.json": "154612a3c4f80aa46adc65b2c012a627459973fed608bea44e2d18fed2b5d2aa",
+  "train\\fold5\\weights\\last.pt": "7a63b5ab855781f167c542cf675c49c58aa951bec1622ad2d2d29e149a5ea4a2",
+  "train\\fold5\\weights\\best.pt": "4f04e93ed0e66a052074d3fcc9bca69c2788c8c5b0ce41b29c460d4fd482a695"
+}

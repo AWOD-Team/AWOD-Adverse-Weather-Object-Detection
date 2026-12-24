@@ -1,0 +1,33 @@
+{
+  "optimizer": "AdamW",
+  "groups": [
+    {
+      "group": "weight",
+      "lr": 0.001667,
+      "initial_lr": 0.001667,
+      "weight_decay": 0.0005,
+      "use_muon": false,
+      "params": 88
+    },
+    {
+      "group": "bn",
+      "lr": 0.001667,
+      "initial_lr": 0.001667,
+      "weight_decay": 0.0,
+      "use_muon": false,
+      "params": 81
+    },
+    {
+      "group": "bias",
+      "lr": 0.001667,
+      "initial_lr": 0.001667,
+      "weight_decay": 0.0,
+      "use_muon": false,
+      "params": 87
+    }
+  ],
+  "device": "cuda:0",
+  "amp": true,
+  "batch": 16,
+  "workers": 4
+}
