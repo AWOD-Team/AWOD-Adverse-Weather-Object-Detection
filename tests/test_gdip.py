@@ -50,6 +50,13 @@ class GDIPTests(unittest.TestCase):
         y.sum().backward()
         self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters()))
 
+    def test_nonfinite_inputs_are_sanitized(self):
+        # Ultralytics warmup feeds torch.empty(); its NaN/garbage values must not fault.
+        x = torch.tensor([float("nan"), float("inf"), float("-inf")]).view(3, 1, 1, 1).expand(3, 3, 2, 4)
+        model = GatedDIP(encoder_input_size=32).eval()
+        y, _ = model(x)
+        self.assertTrue(torch.isfinite(y).all())
+
     def check_gradients(self, device):
         model = GatedDIP(encoder_input_size=64).to(device)
         x = torch.rand(2, 3, 48, 64, device=device)

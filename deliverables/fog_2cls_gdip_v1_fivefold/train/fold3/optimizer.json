@@ -1,0 +1,49 @@
+{
+  "optimizer": "AdamW",
+  "groups": [
+    {
+      "group": "weight",
+      "lr": 6.617990000000005e-05,
+      "initial_lr": 0.001667,
+      "weight_decay": 0.0005,
+      "use_muon": false,
+      "params": 88
+    },
+    {
+      "group": "bn",
+      "lr": 6.617990000000005e-05,
+      "initial_lr": 0.001667,
+      "weight_decay": 0.0,
+      "use_muon": false,
+      "params": 81
+    },
+    {
+      "group": "bias",
+      "lr": 6.617990000000005e-05,
+      "initial_lr": 0.001667,
+      "weight_decay": 0.0,
+      "use_muon": false,
+      "params": 87
+    },
+    {
+      "group": "gdip_weight",
+      "lr": 3.970000000000003e-06,
+      "initial_lr": 0.0001,
+      "weight_decay": 0.0005,
+      "use_muon": false,
+      "params": 13
+    },
+    {
+      "group": "gdip_bias",
+      "lr": 3.970000000000003e-06,
+      "initial_lr": 0.0001,
+      "weight_decay": 0.0,
+      "use_muon": false,
+      "params": 13
+    }
+  ],
+  "device": "cuda:0",
+  "amp": true,
+  "batch": 16,
+  "workers": 1
+}

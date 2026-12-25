@@ -1,0 +1,9 @@
+{
+  "train\\fold1\\results.csv": "124c8adde59cf4318b12058fc378181c78ec22d06370e9ee51846bff40be3a25",
+  "train\\fold1\\optimizer.json": "c8b2bc24479b329c056db7d5c9d44aea531180d77c697fea4ca93051bfb01585",
+  "train\\fold1\\weights\\last.pt": "0b436b029e0245d700e9d9e81605532a290a2e6e1abc9d2ca27a92bf36ef1ce0",
+  "train\\fold1\\weights\\best.pt": "325f801044da91688e65d079a7ba9775762085e112b5efa4bd1e8a416589fe19",
+  "train\\fold1\\gdip_gates.csv": "50274214c9928ad21f4aebb8c086eb4f1b7c44345c97d6a65ab16a61b096a11f",
+  "train\\fold1\\weights\\last_gdip.pt": "4821a3c0674e64db83e829b3d43482ae5a60c5c617775a18ed0eae1f320f0206",
+  "train\\fold1\\weights\\best_gdip.pt": "037c631367e9b0a06ce4c3147cc41fff26f7e3e7843ac5d3c4fd6c2588012569"
+}

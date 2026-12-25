@@ -173,7 +173,9 @@ class GatedDIP(nn.Module):
         if x.ndim != 4 or x.size(1) != 3 or not x.is_floating_point() or x.numel() == 0:
             raise ValueError("Expected nonempty floating RGB BCHW input")
         with torch.autocast(device_type=x.device.type, enabled=False):
-            x = x.float().clamp(0, 1)
+            # Ultralytics warms up with torch.empty(); sanitize non-finite garbage
+            # before the tone curve's gather so the dummy forward cannot fault.
+            x = torch.nan_to_num(x.float(), nan=0.0, posinf=1.0, neginf=0.0).clamp(0, 1)
             gates, params = self._predict(self.encoder(x))
             p = {name: value[:, :, None, None] for name, value in params.items()}
 

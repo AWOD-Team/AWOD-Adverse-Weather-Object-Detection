@@ -1,0 +1,12 @@
+{
+  "train\\fold5\\results.csv": "77c37dbd9714d6583a576944a51329a7bf1c999c8be19611aa35d36322756312",
+  "train\\fold5\\optimizer.json": "72cd608299eccc34c2981b6f495bea9e4a9ede7e55c2ea15024ddc29740ec154",
+  "train\\fold5\\weights\\last.pt": "c3e2f3f17b330f2c82019f6dbfd128fe684833edf48854ddcd45086aa9208a90",
+  "train\\fold5\\weights\\best.pt": "da23539503bbb54e11c847f259ae34a209e10b440ed56058058a851cf08216d8",
+  "train\\fold5\\gdip_gates.csv": "bc6c8e50a5ae081e5da305021684c6b95d5965e6b2f9c74523a8ee1bb0b2dfd9",
+  "train\\fold5\\weights\\last_gdip.pt": "bd374dfe7475a814f21b067e31908691cd8e013b7c47616b328905374e2e4bea",
+  "train\\fold5\\weights\\best_gdip.pt": "abbd1891935b3a7a15f572d1e7b93b03c127dd12fe2ab014a5ab3718fc690dda",
+  "metrics\\fold5_gates.json": "e28eccdde0727aca4f882bd682f3de9f5bd2660f0e7343911ca9487f3e3124cf",
+  "test\\fold5\\gdip_preview.jpg": "8569a4cd9ce5a35d5199ef00f17f2c4a67053825c92059f56204528ee14425a5",
+  "metrics\\fold5.json": "529047940c75df767e821fa8fafb8ade864f1447dc7ab4e1f968d0756fb46e12"
+}
